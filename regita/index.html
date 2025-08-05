@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Absensi & Dispensasi – SMAN 4 Malang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 font-sans">
+
+  <!-- LOGIN SECTION -->
+  <div id="loginSection" class="min-h-screen flex items-center justify-center">
+    <div class="bg-white p-6 rounded shadow-md w-full max-w-sm">
+      <h2 class="text-xl font-semibold mb-4 text-center">Login Siswa</h2>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm">NIS:</label>
+          <input type="text" id="nis" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block text-sm">Password:</label>
+          <input type="password" id="password" class="w-full p-2 border rounded" required />
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard" class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow-md hidden">
+    <img src="https://sman4malang.sch.id/wp-content/uploads/2021/06/cropped-Logo-SMA-4-Malang-1.png" alt="Banner Sekolah" class="mx-auto h-24 mb-4">
+    <h2 id="welcomeMsg" class="text-xl font-semibold text-center text-green-700 mb-2"></h2>
+    <h1 class="text-2xl font-bold text-center mb-6">Aplikasi Absensi & Dispensasi</h1>
+    <h2 class="text-center text-gray-600 mb-4">SMAN 4 Malang</h2>
+
+    <!-- Absensi -->
+    <div class="mb-8">
+      <h3 class="text-xl font-semibold mb-2">Form Absensi Hari Ini</h3>
+      <form id="absensiForm" class="space-y-4">
+        <div>
+          <label class="block text-sm">Nama Siswa:</label>
+          <input type="text" id="namaAbsensi" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block text-sm">Status Kehadiran:</label>
+          <select id="statusAbsensi" class="w-full p-2 border rounded">
+            <option>Hadir</option>
+            <option>Sakit</option>
+            <option>Izin</option>
+            <option>Alpha</option>
+            <option>Dispensasi</option>
+          </select>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan Absensi</button>
+      </form>
+
+      <!-- Rekap -->
+      <h4 class="mt-6 text-lg font-medium">Rekap Absensi</h4>
+      <table class="w-full mt-2 table-auto border text-sm" id="rekapAbsensi">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="border px-2 py-1">No</th>
+            <th class="border px-2 py-1">Nama</th>
+            <th class="border px-2 py-1">Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Dispensasi -->
+    <div>
+      <h3 class="text-xl font-semibold mb-2">Form Pengajuan Dispensasi</h3>
+      <form id="dispensasiForm" class="space-y-4">
+        <div>
+          <label class="block text-sm">Nama Siswa:</label>
+          <input type="text" id="namaDispensasi" class="w-full p-2 border rounded" required />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm">Jam Mulai:</label>
+            <input type="time" id="jamMulai" class="w-full p-2 border rounded" required />
+          </div>
+          <div>
+            <label class="block text-sm">Jam Akhir:</label>
+            <input type="time" id="jamAkhir" class="w-full p-2 border rounded" required />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm">Tanggal:</label>
+          <input type="date" id="tanggalDispensasi" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block text-sm">Alasan:</label>
+          <textarea id="alasan" class="w-full p-2 border rounded" required></textarea>
+        </div>
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Kirim Dispensasi</button>
+      </form>
+
+      <!-- Rekap Dispensasi -->
+      <h4 class="mt-6 text-lg font-medium">Rekap Pengajuan Dispensasi</h4>
+      <table class="w-full mt-2 table-auto border text-sm" id="rekapDispensasi">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="border px-2 py-1">No</th>
+            <th class="border px-2 py-1">Nama</th>
+            <th class="border px-2 py-1">Waktu</th>
+            <th class="border px-2 py-1">Tanggal</th>
+            <th class="border px-2 py-1">Alasan</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    const siswaData = {
+      "16109": "ACHMAD NAJWAN JIBRAN",
+      "16138": "ALISA CAHYA INDAH LESTARI",
+      "16139": "ALIVIA PUTRI RAMADHANI",
+      "16143": "ALZENA ELYSIA SAIFUL",
+      "16146": "ANDIKA PUTRA RAMADHANI",
+      "16156": "ANNAS SHAFIA LAIGA SHASITA M",
+      "16157": "ANNISA CINTA RAMADHANI",
+      "16165": "ANUGRAH KAMULYAN RAHMAN",
+      "16167": "ARTIKA LUNA NUR AENI",
+      "16168": "ATHALLAH DANISWARA ABIYASA",
+      "16169": "BILQIS KHALILA PUTRI ARISANDY",
+      "16212": "DYAS VEARLY ANTICHA",
+      "16228": "FARJUZDA KARINA PUTRI KUSUMA",
+      "16231": "FANDYA KYANA ALFIANOVV",
+      "16235": "FARZANA LUTHFI AFIOOH",
+      "16275": "KAYLA ZIFA ZAFIRA",
+      "16277": "KEIZA AZ ZAHRA NAFISA A.",
+      "16284": "KHAYLA ZALFANI",
+      "16286": "LEXA SHAFFIYAH PUTRI",
+      "16301": "MELLATI BRILLIANE WIMAS",
+      "16303": "MELVA AZZHARA",
+      "16336": "MUFIDA AZIZAH MAULIDIA",
+      "16338": "NABILAH CALLISTA ATHALIA",
+      "16341": "NADHIFAH ALYA SALSABILA",
+      "16358": "NAYLA AQILA SYAIRA",
+      "16363": "NIKIESHA ESQUIRIA FAIHA",
+      "16366": "NOVITA RAHMA WAHYUNINGSIH",
+      "16367": "RAFI ADYARAKA PRATAMA HARIMBAWAN",
+      "16380": "RANIA ALIYA FAHMIDA",
+      "16392": "REGITA DEWI ANJANI",
+      "16397": "REYNA KIRANA ADHISTY",
+      "16399": "RISMA PUTRI FEBRYANTI",
+      "16402": "RORO MAHDIYAH",
+      "16406": "SALWA KHALISA ARIF",
+      "16411": "SHOFA MARDHIYAH",
+      "16421": "TEGAR DAFIN MEYHANDI"
+    };
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nis = document.getElementById("nis").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (siswaData[nis] && password === nis) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("namaAbsensi").value = siswaData[nis];
+        document.getElementById("namaDispensasi").value = siswaData[nis];
+        document.getElementById("welcomeMsg").innerText = `Selamat datang, ${siswaData[nis]}!`;
+      } else {
+        alert("Login gagal. Periksa NIS dan password Anda.");
+      }
+    });
+  </script>
+</body>
+</html>
